@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0f">
+    <title>Stellum Capital | Día de las Participadas 2025</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --bg-card-hover: #222230;
+            --accent-gold: #c9a962;
+            --accent-gold-light: #e4c987;
+            --accent-gold-dark: #9e7d3a;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a7a;
+            --border-color: #2a2a3a;
+            --success: #4ade80;
+            --warning: #fbbf24;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --nav-height: 70px;
+            --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: calc(var(--nav-height) + var(--safe-area-bottom) + 20px);
+        }
+
+        /* Background Effects */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            background: 
+                radial-gradient(ellipse at 20% 0%, rgba(201, 169, 98, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(201, 169, 98, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 20px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            letter-spacing: 0.02em;
+        }
+
+        .header-date {
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Content */
+        .content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 40px 20px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-gold-dark), var(--accent-gold));
+            color: var(--bg-primary);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 32px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .hero-meta-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-gold);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+            margin: 30px 0 16px;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        /* Agenda Cards */
+        .agenda-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .agenda-item {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agenda-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-gold);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .agenda-item:active {
+            background: var(--bg-card-hover);
+        }
+
+        .agenda-item:active::before {
+            opacity: 1;
+        }
+
+        .agenda-item.highlight {
+            background: linear-gradient(135deg, rgba(201, 169, 98, 0.1), rgba(201, 169, 98, 0.05));
+            border-color: var(--accent-gold-dark);
+        }
+
+        .agenda-item.highlight::before {
+            opacity: 1;
+        }
+
+        .agenda-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .agenda-time {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            white-space: nowrap;
+        }
+
+        .agenda-duration {
+            font-size: 12px;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .agenda-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .agenda-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .agenda-speaker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: var(--accent-gold-light);
+        }
+
+        .agenda-speaker-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+        }
+
+        /* Speaker Cards */
+        .speakers-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .speaker-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: all 0.3s ease;
+        }
+
+        .speaker-card:active {
+            background: var(--bg-card-hover);
+            transform: scale(0.99);
+        }
+
+        .speaker-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent-gold-dark), var(--accent-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--bg-primary);
+            flex-shrink: 0;
+        }
+
+        .speaker-info {
+            flex: 1;
+        }
+
+        .speaker-name {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .speaker-role {
+            font-size: 14px;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+
+        .speaker-company {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .speaker-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-top: 8px;
+        }
+
+        /* Info Cards */
+        .info-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:active {
+            background: var(--bg-card-hover);
+            transform: scale(0.99);
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(201, 169, 98, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .info-icon svg {
+            width: 24px;
+            height: 24px;
+            color: var(--accent-gold);
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .info-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .info-action {
+            font-size: 13px;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .info-action svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Live Banner */
+        .live-banner {
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.15), rgba(74, 222, 128, 0.05));
+            border: 1px solid rgba(74, 222, 128, 0.3);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.1); }
+        }
+
+        .live-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--success);
+        }
+
+        /* Alert Banner */
+        .alert-banner {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(251, 191, 36, 0.05));
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .alert-icon {
+            color: var(--warning);
+            flex-shrink: 0;
+        }
+
+        .alert-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--warning);
+            margin-bottom: 2px;
+        }
+
+        .alert-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .quick-action {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px 16px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .quick-action:active {
+            background: var(--bg-card-hover);
+            transform: scale(0.97);
+        }
+
+        .quick-action-icon {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 12px;
+            background: rgba(201, 169, 98, 0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quick-action-icon svg {
+            width: 22px;
+            height: 22px;
+            color: var(--accent-gold);
+        }
+
+        .quick-action-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 20px;
+            padding-bottom: calc(10px + var(--safe-area-bottom));
+            z-index: 1000;
+        }
+
+        .nav-items {
+            display: flex;
+            justify-content: space-around;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .nav-item.active svg,
+        .nav-item.active span {
+            color: var(--accent-gold);
+        }
+
+        .nav-item:active {
+            background: rgba(201, 169, 98, 0.1);
+        }
+
+        /* Contact List */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent-gold-dark), var(--accent-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--bg-primary);
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .contact-role {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Footer Spacing */
+        .footer-space {
+            height: 40px;
+        }
+
+        /* Utilities */
+        .text-gold {
+            color: var(--accent-gold);
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Stellum Capital</div>
+            <div class="header-date">5 Feb 2025</div>
+        </div>
+    </header>
+
+    <!-- Page: Inicio -->
+    <div id="page-home" class="page active">
+        <div class="hero">
+            <div class="hero-badge fade-in-up">Evento Exclusivo</div>
+            <h1 class="fade-in-up delay-1">Día de las Participadas</h1>
+            <p class="fade-in-up delay-2">La IA como palanca de crecimiento empresarial</p>
+            <div class="hero-meta fade-in-up delay-3">
+                <div class="hero-meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>Miércoles</span>
+                </div>
+                <div class="hero-meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>Derio, Bizkaia</span>
+                </div>
+                <div class="hero-meta-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span>~60 asistentes</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="quick-actions fade-in-up delay-4">
+                <a href="https://maps.app.goo.gl/Panx7J1CpP1Gk5YD9" target="_blank" class="quick-action">
+                    <div class="quick-action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div class="quick-action-title">Cómo llegar</div>
+                </a>
+                <button onclick="showPage('agenda')" class="quick-action">
+                    <div class="quick-action-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="quick-action-title">Ver agenda</div>
+                </button>
+            </div>
+
+            <div class="alert-banner fade-in-up delay-5">
+                <div class="alert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <div class="alert-content">
+                    <div class="alert-title">Aviso meteorológico</div>
+                    <div class="alert-text">Ojo con el aeropuerto de Bilbao. Viento fuerte (>40 nudos) puede causar retrasos.</div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Próximas actividades</h2>
+            <div class="agenda-list">
+                <div class="agenda-item highlight">
+                    <div class="agenda-header">
+                        <span class="agenda-time">09:30</span>
+                        <span class="agenda-duration">30 min</span>
+                    </div>
+                    <div class="agenda-title">Recepción y café</div>
+                    <div class="agenda-description">Networking y prueba de proyección</div>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-header">
+                        <span class="agenda-time">10:00</span>
+                        <span class="agenda-duration">30 min</span>
+                    </div>
+                    <div class="agenda-title">Visión 2026 Stellum</div>
+                    <div class="agenda-speaker">
+                        <span class="agenda-speaker-dot"></span>
+                        Pablo Echart, CEO
+                    </div>
+                </div>
+                <div class="agenda-item highlight">
+                    <div class="agenda-header">
+                        <span class="agenda-time">10:30</span>
+                        <span class="agenda-duration">45 min</span>
+                    </div>
+                    <div class="agenda-title">La IA como palanca de crecimiento empresarial</div>
+                    <div class="agenda-description">Casos prácticos de PYMEs con resultados tangibles</div>
+                    <div class="agenda-speaker">
+                        <span class="agenda-speaker-dot"></span>
+                        Néstor Guerra, NCompany
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="showPage('agenda')" class="info-card mt-20" style="width: 100%; cursor: pointer; border: none;">
+                <div class="info-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                </div>
+                <div class="info-content">
+                    <div class="info-title">Ver agenda completa</div>
+                    <div class="info-text">Todas las actividades del día</div>
+                </div>
+            </button>
+
+            <div class="footer-space"></div>
+        </div>
+    </div>
+
+    <!-- Page: Agenda -->
+    <div id="page-agenda" class="page">
+        <div class="content" style="padding-top: 20px;">
+            <p class="section-subtitle">5 de febrero 2025</p>
+            <h2 class="section-title" style="margin-top: 4px;">Agenda del día</h2>
+            
+            <div class="agenda-list">
+                <div class="agenda-item">
+                    <div class="agenda-header">
+                        <span class="agenda-time">09:30 - 10:00</span>
+                        <span class="agenda-duration">30 min</span>
+                    </div>
+                    <div class="agenda-title">Recepción y café</div>
+                    <div class="agenda-description">Networking y configuración técnica</div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-header">
+                        <span class="agenda-time">10:00 - 10:30</span>
+                        <span class="agenda-duration">30 min</span>
+                    </div>
+                    <div class="agenda-title">Visión 2026 Stellum</div>
+                    <div class="agenda-speaker">
+                        <span class="agenda-speaker-dot"></span>
+                        Pablo Echart, CEO Stellum Capital
+                    </div>
+                </div>
+
+                <div class="agenda-item highlight">
+                    <div class="agenda-header">
+                        <span class="agenda-time">10:30 - 11:15</span>
+                        <span class="agenda-duration">45 min</span>
+                    </div>
+                    <div class="agenda-title">La IA como palanca de crecimiento empresarial</div>
+                    <div class="agenda-description">Desmitificar la IA • Casos prácticos de PYMEs • Herramientas sin código que puedes usar ya</div>
+                    <div class="agenda-speaker">
+                        <span class="agenda-speaker-dot"></span>
+                        Néstor Guerra, NCompany
+                    </div>
+                </div>
+
+                <div class="agenda-item highlight">
+                    <div class="agenda-header">
+                        <span class="agenda-time">11:15 - 11:45</span>
+                        <span class="agenda-duration">30 min</span>
+                    </div>
+                    <div class="agenda-title">Mesa redonda: Cómo adoptar la IA desde distintas realidades empresariales</div>
+                    <div class="agenda-description">Debate entre perspectivas de consultoría, corporación y startup</div>
+                    <div class="agenda-speaker">
+                        <span class="agenda-speaker-dot"></span>
+                        Néstor Guerra + Ravin Dhalani + Albert Riera
+                    </div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-header">
+                        <span class="agenda-time">11:45 - 12:15</span>
+                        <span class="agenda-duration">30 min</span>
+                    </div>
+                    <div class="agenda-title">☕ Pausa café</div>
+                    <div class="agenda-description">Networking y descanso</div>
+                </div>
+
+                <div class="agenda-item highlight">
+                    <div class="agenda-header">
+                        <span class="agenda-time">12:15 - 13:00</span>
+                        <span class="agenda-duration">45 min</span>
+                    </div>
+                    <div class="agenda-title">Mesas de trabajo</div>
+                    <div class="agenda-description">4 grupos de trabajo sobre implementación de IA. Enfoque en mercado, competidores, clientes y regulación.</div>
+                    <div class="agenda-speaker">
+                        <span class="agenda-speaker-dot"></span>
+                        Mesa CEOs facilitada por Néstor Guerra
+                    </div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-header">
+                        <span class="agenda-time">13:00 - 13:30</span>
+                        <span class="agenda-duration">30 min</span>
+                    </div>
+                    <div class="agenda-title">Presentación de conclusiones</div>
+                    <div class="agenda-description">Cada mesa comparte sus principales insights</div>
+                </div>
+
+                <div class="agenda-item">
+                    <div class="agenda-header">
+                        <span class="agenda-time">13:30 - 15:00</span>
+                        <span class="agenda-duration">90 min</span>
+                    </div>
+                    <div class="agenda-title">🍽️ Comida cóctel</div>
+                    <div class="agenda-description">Networking y cierre del evento</div>
+                </div>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+    </div>
+
+    <!-- Page: Ponentes -->
+    <div id="page-speakers" class="page">
+        <div class="content" style="padding-top: 20px;">
+            <p class="section-subtitle">Speakers</p>
+            <h2 class="section-title" style="margin-top: 4px;">Ponentes</h2>
+            
+            <div class="speakers-grid">
+                <div class="speaker-card">
+                    <div class="speaker-avatar">NG</div>
+                    <div class="speaker-info">
+                        <div class="speaker-name">Néstor Guerra</div>
+                        <div class="speaker-role">CEO & Founder</div>
+                        <div class="speaker-company">NCompany • Consultoría IA y Formación</div>
+                        <span class="speaker-tag">Ponencia Principal + Mesa Redonda</span>
+                    </div>
+                </div>
+
+                <div class="speaker-card">
+                    <div class="speaker-avatar">PE</div>
+                    <div class="speaker-info">
+                        <div class="speaker-name">Pablo Echart</div>
+                        <div class="speaker-role">CEO</div>
+                        <div class="speaker-company">Stellum Capital</div>
+                        <span class="speaker-tag">Visión 2026</span>
+                    </div>
+                </div>
+
+                <div class="speaker-card">
+                    <div class="speaker-avatar">RD</div>
+                    <div class="speaker-info">
+                        <div class="speaker-name">Ravin Dhalani</div>
+                        <div class="speaker-role">CIO</div>
+                        <div class="speaker-company">MasOrange • Gran Corporación</div>
+                        <span class="speaker-tag">Mesa Redonda</span>
+                    </div>
+                </div>
+
+                <div class="speaker-card">
+                    <div class="speaker-avatar">AR</div>
+                    <div class="speaker-info">
+                        <div class="speaker-name">Albert Riera</div>
+                        <div class="speaker-role">CEO</div>
+                        <div class="speaker-company">Tendeos • Startup IA</div>
+                        <span class="speaker-tag">Mesa Redonda</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Sobre la mesa redonda</h2>
+            <div class="info-card" style="flex-direction: column; gap: 12px;">
+                <div class="info-title" style="font-size: 17px;">Cómo adoptar la IA desde distintas realidades empresariales</div>
+                <div class="info-text">
+                    Tres perspectivas únicas: consultoría especializada (NCompany), gran corporación (MasOrange) y startup de IA (Tendeos). 
+                    <br><br>
+                    <strong style="color: var(--accent-gold);">Pregunta de apertura:</strong> "Si hoy fueras el CEO de una pyme con poco presupuesto, ¿qué harías en los próximos 30 días para empezar con IA sin perder el tiempo?"
+                </div>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+    </div>
+
+    <!-- Page: Info -->
+    <div id="page-info" class="page">
+        <div class="content" style="padding-top: 20px;">
+            <p class="section-subtitle">Información práctica</p>
+            <h2 class="section-title" style="margin-top: 4px;">Info del evento</h2>
+
+            <div class="info-cards">
+                <a href="https://maps.app.goo.gl/Panx7J1CpP1Gk5YD9" target="_blank" class="info-card">
+                    <div class="info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-title">Ubicación</div>
+                        <div class="info-text">Parque Tecnológico Bizkaia 809<br>48160 Elexalde Derio, Bizkaia</div>
+                        <div class="info-action">
+                            Abrir en Google Maps
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-title">Hotel</div>
+                        <div class="info-text">Sercotel Ayala<br>Noche anterior al evento</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-title">Horario</div>
+                        <div class="info-text">09:30 - 15:00<br>Llegada recomendada: 09:00</div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-title">Asistentes</div>
+                        <div class="info-text">~55-60 personas<br>CEOs, directores financieros, de producción y comerciales</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Contactos clave</h2>
+            <div class="contact-list">
+                <div class="contact-item">
+                    <div class="contact-avatar">T</div>
+                    <div class="contact-info">
+                        <div class="contact-name">Teresa</div>
+                        <div class="contact-role">Contacto principal • Coordina todo</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-avatar">M</div>
+                    <div class="contact-info">
+                        <div class="contact-name">Martín</div>
+                        <div class="contact-role">Equipo Stellum Food • Organiza el evento</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-avatar">L</div>
+                    <div class="contact-info">
+                        <div class="contact-name">Laura</div>
+                        <div class="contact-role">Asistente • Coordinar viajes/hotel</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert-banner mt-20">
+                <div class="alert-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                </div>
+                <div class="alert-content">
+                    <div class="alert-title">Aeropuerto de Bilbao</div>
+                    <div class="alert-text">Viento fuerte (>40 nudos) puede causar desvíos o retrasos. Coordinar con Laura cualquier incidencia.</div>
+                </div>
+            </div>
+
+            <div class="footer-space"></div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <div class="nav-items">
+            <button class="nav-item active" onclick="showPage('home')" id="nav-home">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+                <span>Inicio</span>
+            </button>
+            <button class="nav-item" onclick="showPage('agenda')" id="nav-agenda">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>Agenda</span>
+            </button>
+            <button class="nav-item" onclick="showPage('speakers')" id="nav-speakers">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Ponentes</span>
+            </button>
+            <button class="nav-item" onclick="showPage('info')" id="nav-info">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Info</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById('page-' + pageId).classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.getElementById('nav-' + pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add touch feedback
+        document.querySelectorAll('.agenda-item, .speaker-card, .info-card, .quick-action').forEach(el => {
+            el.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+        });
+
+        // Service Worker registration for PWA (optional)
+        if ('serviceWorker' in navigator) {
+            // Can add service worker for offline support
+        }
+    </script>
+</body>
+</html>
